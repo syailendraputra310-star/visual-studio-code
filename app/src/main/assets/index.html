@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>CART3R Display Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#141414;--panel2:#1c1c1c;--red:#ff294f;--muted:#a59b9e;--line:#49202a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a101b 0,transparent 45%),var(--bg);color:#f7f2f3;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border:1px solid #873044;border-radius:13px;display:grid;place-items:center;color:var(--red);font-size:21px;background:#1b0b10;box-shadow:0 0 22px #ff294f24}
+h1{font-size:16px;letter-spacing:.11em;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:3px}.status{font-size:10px;color:#8bf0b0;border:1px solid #285a3b;border-radius:99px;padding:6px 9px}
+main{max-width:760px;margin:auto;padding:0 14px 30px}.section-title{font-size:11px;letter-spacing:.18em;color:#ff7086;font-weight:800;margin:18px 3px 10px}
+.preview-wrap{background:linear-gradient(145deg,#171014,#0c0c0c);border:1px solid #51212d;border-radius:23px;padding:13px;box-shadow:0 14px 45px #0008}
+.preview-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#bcaeb2;margin:1px 2px 10px}
+.screen{height:330px;border-radius:17px;border:2px solid #30252a;background:linear-gradient(150deg,#17202a,#080a0d 55%,#171016);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate}
+.screen-content{z-index:2;padding:24px}.screen-icon{font-size:42px;color:#ff4969}.screen h2{font-size:20px;margin:10px 0 4px}.screen p{font-size:12px;color:#b7aeb1;margin:0}
+.overlay{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rgb-lines{background:repeating-linear-gradient(0deg,transparent 0 15px,#ff273a99 16px 18px,transparent 19px 29px),repeating-linear-gradient(90deg,transparent 0 27px,#25ff8b88 28px 30px,transparent 31px 44px),repeating-linear-gradient(90deg,transparent 0 61px,#2e87ff88 62px 64px,transparent 65px 80px);mix-blend-mode:screen;opacity:.9}
+.disco{background:linear-gradient(120deg,#ff244b55,#00d9ff55,#9c42ff55,#ffb32355);background-size:300% 300%;animation:colors 4s ease infinite}
+@keyframes colors{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.strobe{background:#fff;opacity:.17;animation:softpulse 1.6s ease-in-out infinite alternate}
+@keyframes softpulse{from{opacity:.04}to{opacity:.19}}
+.black{background:#000}.lock-view .screen-content{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#060609,#1c1420)}
+.lock-time{font-size:52px;font-weight:300;letter-spacing:-2px}.update-view .screen-content{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090d15}
+.progress{width:min(230px,80%);height:6px;background:#34343b;border-radius:9px;overflow:hidden;margin:20px auto 8px}.progress span{display:block;width:62%;height:100%;background:var(--red);border-radius:9px}
+.toolbar{display:flex;gap:8px;margin-top:11px}.btn{border:1px solid #54303a;border-radius:12px;background:#21151a;color:#f7eaed;padding:11px 13px;font-weight:700;font-size:12px;flex:1}.btn.primary{background:#a81938;border-color:#f54b6b}.btn:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.effect{border:1px solid #33262a;border-radius:15px;padding:13px;background:linear-gradient(145deg,#1a1718,#111);display:flex;align-items:center;gap:10px;min-height:72px}
+.effect.active{border-color:#bd2a49;box-shadow:inset 0 0 0 1px #bd2a4940;background:#241016}.effect .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#32111b;color:#ff5675;font-size:17px}.effect strong{font-size:11px;display:block;letter-spacing:.04em}.effect small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.switch{margin-left:auto;flex-shrink:0;width:38px;height:22px;border-radius:99px;background:#484348;padding:3px;transition:.2s}.switch:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#eee;transition:.2s}.active .switch{background:#c51d42}.active .switch:after{transform:translateX(16px)}
+.range-row{display:flex;align-items:center;gap:12px;color:#bcb1b4;font-size:12px;margin-top:14px}.range-row input{flex:1;accent-color:var(--red)}
+.notice{color:#93888b;font-size:10px;line-height:1.5;margin:14px 3px 0}.footer{text-align:center;color:#71686b;font-size:10px;letter-spacing:.12em;margin:22px 0 5px}
+@media(max-width:390px){.screen{height:290px}.effect{padding:10px;gap:7px}.effect strong{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⌁</div><div><h1>CART3R / DISPLAY LAB</h1><div class="sub">VISUAL EFFECT SIMULATOR · V1.0</div></div></div><span class="status">● READY</span></header>
+<main>
+  <div class="preview-wrap">
+    <div class="preview-head"><b>LIVE DEVICE PREVIEW</b><span id="modeLabel">NORMAL DISPLAY</span></div>
+    <div class="screen" id="screen">
+      <div class="screen-content" id="screenContent"><div class="screen-icon">▣</div><h2>DISPLAY ACTIVE</h2><p>Choose an effect below to preview it</p></div>
+      <div class="overlay" id="overlay"></div>
+    </div>
+    <div class="toolbar"><button class="btn primary" id="fullscreen">⛶ FULL SCREEN</button><button class="btn" id="reset">↻ RESET ALL</button></div>
+  </div>
+  <div class="section-title">DISPLAY EFFECTS</div>
+  <div class="grid" id="effects">
+    <div class="effect" data-effect="lcd"><span class="ico">▥</span><div><strong>LCD DAMAGE</strong><small>RGB line simulation</small></div><span class="switch"></span></div>
+    <div class="effect" data-effect="black"><span class="ico">◼</span><div><strong>BLACK SCREEN</strong><small>Dark display preview</small></div><span class="switch"></span></div>
+    <div class="effect" data-effect="disco"><span class="ico">✧</span><div><strong>DISCO MODE</strong><small>Animated color wash</small></div><span class="switch"></span></div>
+    <div class="effect" data-effect="update"><span class="ico">↻</span><div><strong>SYSTEM UPDATE</strong><small>Fake update screen</small></div><span class="switch"></span></div>
+    <div class="effect" data-effect="strobe"><span class="ico">✳</span><div><strong>SOFT STROBE</strong><small>Low-intensity pulse</small></div><span class="switch"></span></div>
+    <div class="effect" data-effect="lock"><span class="ico">▣</span><div><strong>CUSTOM LOCK</strong><small>Fake lock screen</small></div><span class="switch"></span></div>
+  </div>
+  <div class="section-title">DISPLAY SETTINGS</div>
+  <div class="preview-wrap">
+    <div class="range-row"><label for="brightness">Preview brightness</label><input id="brightness" type="range" min="20" max="100" value="85"><b id="brightnessValue">85%</b></div>
+  </div>
+  <p class="notice">For entertainment and demonstration only. Effects are rendered inside this app preview; they do not alter the Android system, damage the screen, lock the device, or affect another person's phone. Avoid using flashing effects around people sensitive to light.</p>
+  <div class="footer">CART3R.JAILBREAK · DISPLAY LAB</div>
+</main>
+<script>
+const active=new Set(), screen=document.getElementById('screen'), overlay=document.getElementById('overlay'), content=document.getElementById('screenContent'), label=document.getElementById('modeLabel');
+const titles={lcd:'LCD DAMAGE',black:'BLACK SCREEN',disco:'DISCO MODE',update:'SYSTEM UPDATE',strobe:'SOFT STROBE',lock:'CUSTOM LOCK'};
+function render(){
+ document.querySelectorAll('.effect').forEach(el=>el.classList.toggle('active',active.has(el.dataset.effect)));
+ screen.className='screen';overlay.className='overlay';content.className='screen-content';
+ const priority=['black','lock','update','lcd','disco','strobe'];const mode=priority.find(x=>active.has(x));
+ label.textContent=mode?titles[mode]:'NORMAL DISPLAY';content.innerHTML='';overlay.innerHTML='';
+ if(mode==='black'){screen.classList.add('black');}
+ else if(mode==='lock'){content.classList.add('lock-view');content.innerHTML='<div style="font-size:12px;color:#c6b8c9">MONDAY · DISPLAY SIMULATION</div><div class="lock-time" id="clock">20:30</div><div style="font-size:12px;color:#bdb0c1;margin-top:8px">Swipe up to unlock</div>';updateClock();}
+ else if(mode==='update'){content.classList.add('update-view');content.innerHTML='<div style="font-size:35px;color:#ff4969">↻</div><h2>Installing system update</h2><p>Your device is being updated</p><div class="progress"><span></span></div><p>62% complete · Demo only</p>';}
+ else {content.innerHTML='<div class="screen-icon">▣</div><h2>DISPLAY ACTIVE</h2><p>Visual effect preview</p>';
+ if(active.has('lcd'))overlay.classList.add('rgb-lines');
+ if(active.has('disco'))overlay.classList.add('disco');
+ if(active.has('strobe'))overlay.classList.add('strobe');
+ }
+}
+function updateClock(){const el=document.getElementById('clock');if(el)el.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+document.querySelectorAll('.effect').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.effect;active.has(key)?active.delete(key):active.add(key);render();}));
+document.getElementById('reset').addEventListener('click',()=>{active.clear();render();});
+document.getElementById('brightness').addEventListener('input',e=>{const v=e.target.value;screen.style.filter=`brightness(${v/85})`;document.getElementById('brightnessValue').textContent=v+'%';});
+document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await screen.requestFullscreen();else await document.exitFullscreen();}catch(e){label.textContent='FULL SCREEN UNAVAILABLE';}});
+setInterval(updateClock,15000);render();
+</script>
+</body></html>
